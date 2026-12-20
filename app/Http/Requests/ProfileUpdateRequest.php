@@ -26,6 +26,18 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'telephone' => ['nullable', 'string', 'regex:/^[0-9+\s().-]{8,20}$/'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Le nom est obligatoire.',
+            'email.required' => "L'adresse e-mail est obligatoire.",
+            'email.email' => "L'adresse e-mail n'est pas valide.",
+            'email.unique' => 'Cette adresse e-mail est déjà utilisée.',
+            'telephone.regex' => "Le numéro de téléphone n'est pas valide (8 à 20 caractères : chiffres, +, espaces).",
         ];
     }
 }

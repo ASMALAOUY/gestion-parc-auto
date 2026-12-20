@@ -1,3 +1,60 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-canvas text-slate-800 antialiased;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Bricolage Grotesque', 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Focus clavier toujours visible. */
+    :focus-visible {
+        outline: 2px solid theme('colors.brand.600');
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-xl bg-white shadow-card ring-1 ring-slate-200/80;
+    }
+
+    .card-title {
+        @apply text-base font-semibold tracking-tight text-slate-900;
+    }
+
+    .field {
+        @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:ring-brand-600;
+    }
+}
+
+/* Tableaux : les lignes cliquables gardent un fond discret au survol. */
+.table-parc tbody tr {
+    transition: background-color 120ms ease;
+}
+
+/* Impression : seulement le contenu. */
+@media print {
+    aside, header, nav, .no-print { display: none !important; }
+    body { background: white; }
+}
