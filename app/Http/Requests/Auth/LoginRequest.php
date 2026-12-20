@@ -55,6 +55,25 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Inscription pas encore validée par l'administrateur.
+        if (Auth::user()->enAttenteValidation()) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => trans('auth.pending'),
+            ]);
+        }
+
+        // Un compte désactivé par l'administrateur ne peut pas se connecter.
+        if (! Auth::user()->actif) {
+            Auth::guard('web')->logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => trans('auth.inactive'),
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

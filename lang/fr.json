@@ -1,0 +1,16 @@
+{
+    "Showing": "Affichage de",
+    "to": "à",
+    "of": "sur",
+    "results": "résultats",
+    "Pagination Navigation": "Navigation de pagination",
+    "Go to page :page": "Aller à la page :page",
+    "Previous": "Précédent",
+    "Next": "Suivant",
+    "Forbidden": "Accès interdit",
+    "Not Found": "Page introuvable",
+    "Page Expired": "Session expirée",
+    "Server Error": "Erreur serveur",
+    "Service Unavailable": "Service indisponible",
+    "Too Many Requests": "Trop de requêtes"
+}
