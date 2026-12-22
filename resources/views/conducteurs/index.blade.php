@@ -24,11 +24,11 @@
                         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/></svg>
                         <label for="q" class="sr-only">Rechercher un conducteur</label>
                         <input id="q" type="search" name="q" value="{{ $recherche }}" placeholder="Nom, e-mail ou téléphone"
-                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-teal-600 focus:ring-teal-600">
+                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-brand-600 focus:ring-brand-600">
                     </div>
                     <div>
                         <label for="statut" class="sr-only">Filtrer par statut du compte</label>
-                        <select id="statut" name="statut" class="block w-full rounded-lg border-slate-300 text-sm focus:border-teal-600 focus:ring-teal-600 sm:w-48">
+                        <select id="statut" name="statut" class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-600 focus:ring-brand-600 sm:w-48">
                             <option value="">Tous les comptes</option>
                             <option value="actif" @selected($statut === 'actif')>Actifs</option>
                             <option value="inactif" @selected($statut === 'inactif')>Désactivés</option>
@@ -68,9 +68,9 @@
                                     <tr class="hover:bg-slate-50/70">
                                         <td class="px-4 py-3">
                                             <a href="{{ route('admin.conducteurs.show', $c) }}" class="group flex items-center gap-3">
-                                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-semibold text-teal-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($c->name, 0, 1)) }}</span>
+                                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($c->name, 0, 1)) }}</span>
                                                 <span class="min-w-0">
-                                                    <span class="block truncate text-sm font-medium text-slate-900 group-hover:text-teal-700">{{ $c->name }}</span>
+                                                    <span class="block truncate text-sm font-medium text-slate-900 group-hover:text-brand-700">{{ $c->name }}</span>
                                                     <span class="block truncate text-xs text-slate-500">{{ $c->email }}</span>
                                                 </span>
                                             </a>
@@ -91,7 +91,7 @@
                                         </td>
                                         <td class="whitespace-nowrap px-4 py-3 text-right">
                                             <div class="flex items-center justify-end gap-4">
-                                                <a href="{{ route('admin.conducteurs.show', $c) }}" class="text-sm font-medium text-teal-700 hover:text-teal-900">Voir</a>
+                                                <a href="{{ route('admin.conducteurs.show', $c) }}" class="text-sm font-medium text-brand-700 hover:text-brand-900">Voir</a>
                                                 <a href="{{ route('admin.conducteurs.edit', $c) }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Modifier</a>
                                                 <form method="POST" action="{{ route('admin.conducteurs.statut', $c) }}" class="inline">
                                                     @csrf @method('PATCH')

@@ -2,57 +2,30 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Vehicule;
+use Illuminate\Database\Seeder;
 
 class VehiculeSeeder extends Seeder
 {
     public function run(): void
     {
-        // Liste des véhicules de test
         $vehicules = [
-            [
-                'immatriculation' => 'TEST-001',
-                'marque' => 'Renault',
-                'modele' => 'Clio',
-                'kilometrage' => 45000,
-                'etat' => 'disponible',
-            ],
-            [
-                'immatriculation' => 'TEST-002',
-                'marque' => 'Dacia',
-                'modele' => 'Logan',
-                'kilometrage' => 62000,
-                'etat' => 'disponible',
-            ],
-            [
-                'immatriculation' => 'TEST-003',
-                'marque' => 'Peugeot',
-                'modele' => '208',
-                'kilometrage' => 78000,
-                'etat' => 'en_maintenance',
-            ],
-            [
-                'immatriculation' => 'TEST-004',
-                'marque' => 'Toyota',
-                'modele' => 'Hilux',
-                'kilometrage' => 35000,
-                'etat' => 'disponible',
-            ],
-            [
-                'immatriculation' => 'TEST-005',
-                'marque' => 'Ford',
-                'modele' => 'Transit',
-                'kilometrage' => 150000,
-                'etat' => 'hors_service',
-            ],
+            ['24571-A-6', 'Renault', 'Clio', 38200, 'disponible'],
+            ['31820-B-6', 'Dacia', 'Logan', 71500, 'disponible'],
+            ['18344-D-6', 'Peugeot', 'Partner', 94300, 'disponible'],
+            ['52019-A-6', 'Toyota', 'Hilux', 52800, 'disponible'],
+            ['77213-H-6', 'Ford', 'Transit', 128400, 'disponible'],
+            ['40688-B-6', 'Dacia', 'Duster', 66100, 'en_maintenance'],
+            ['12950-E-6', 'Renault', 'Master', 187000, 'hors_service'],
+            ['63377-A-6', 'Toyota', 'Corolla', 24900, 'disponible'],
+            ['29104-D-6', 'Peugeot', '208', 45600, 'disponible'],
+            ['85561-B-6', 'Renault', 'Kangoo', 83700, 'disponible'],
         ];
 
-        // Enregistrer les véhicules sans duplication
-        foreach ($vehicules as $vehicule) {
-            Vehicule::firstOrCreate(
-                ['immatriculation' => $vehicule['immatriculation']],
-                $vehicule
+        foreach ($vehicules as [$immat, $marque, $modele, $km, $etat]) {
+            Vehicule::updateOrCreate(
+                ['immatriculation' => $immat],
+                ['marque' => $marque, 'modele' => $modele, 'kilometrage' => $km, 'etat' => $etat]
             );
         }
     }

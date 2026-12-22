@@ -30,7 +30,7 @@
             <div class="mt-6 flex items-start gap-3">
                 <input type="hidden" name="actif" value="0">
                 <input id="actif" type="checkbox" name="actif" value="1" @checked(old('actif', $conducteur->actif))
-                       class="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600">
+                       class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-600">
                 <label for="actif" class="text-sm">
                     <span class="font-medium text-slate-900">Compte actif</span>
                     <span class="block text-slate-500">Un conducteur désactivé ne peut plus recevoir de véhicule.</span>

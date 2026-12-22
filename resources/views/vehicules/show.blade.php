@@ -33,9 +33,9 @@
                         <h2 id="actuel" class="text-base font-semibold text-slate-900">Conducteur actuel</h2>
                         @if ($enCours)
                             <div class="mt-4 flex items-center gap-3">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-sm font-semibold text-teal-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($enCours->conducteur->name, 0, 1)) }}</span>
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($enCours->conducteur->name, 0, 1)) }}</span>
                                 <div class="min-w-0">
-                                    <a href="{{ route('admin.conducteurs.show', $enCours->conducteur_id) }}" class="block truncate text-sm font-semibold text-slate-900 hover:text-teal-700">{{ $enCours->conducteur->name }}</a>
+                                    <a href="{{ route('admin.conducteurs.show', $enCours->conducteur_id) }}" class="block truncate text-sm font-semibold text-slate-900 hover:text-brand-700">{{ $enCours->conducteur->name }}</a>
                                     <p class="text-xs text-slate-500">depuis le {{ $enCours->date_debut->format('d/m/Y') }}{{ $enCours->date_fin ? ' · jusqu\'au '.$enCours->date_fin->format('d/m/Y') : '' }}</p>
                                 </div>
                             </div>
@@ -72,7 +72,7 @@
                                         @foreach ($vehicule->affectations as $a)
                                             <tr>
                                                 <td class="px-6 py-3 text-sm font-medium text-slate-900">
-                                                    <a href="{{ route('admin.conducteurs.show', $a->conducteur_id) }}" class="hover:text-teal-700">{{ $a->conducteur->name }}</a>
+                                                    <a href="{{ route('admin.conducteurs.show', $a->conducteur_id) }}" class="hover:text-brand-700">{{ $a->conducteur->name }}</a>
                                                 </td>
                                                 <td class="whitespace-nowrap px-6 py-3 text-sm tabular-nums text-slate-600">{{ $a->date_debut->format('d/m/Y') }}</td>
                                                 <td class="whitespace-nowrap px-6 py-3 text-sm tabular-nums text-slate-600">{{ $a->date_fin?->format('d/m/Y') ?? 'Sans fin' }}</td>
@@ -85,37 +85,53 @@
                         @endif
                     </section>
 
-                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                        <section class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200" aria-labelledby="maint">
-                            <h2 id="maint" class="text-base font-semibold text-slate-900">Dernières maintenances</h2>
-                            @forelse ($vehicule->maintenances as $m)
-                                <div class="mt-3 flex items-start justify-between gap-3 text-sm">
-                                    <div>
-                                        <p class="font-medium text-slate-900">{{ $m->type }}</p>
-                                        <p class="text-xs text-slate-500">prévue le {{ $m->date_prevue->format('d/m/Y') }}</p>
-                                    </div>
-                                    <x-parc.badge :tone="['planifiee' => 'violet', 'en_cours' => 'amber', 'terminee' => 'emerald', 'annulee' => 'slate'][$m->statut] ?? 'slate'">{{ ['planifiee' => 'Planifiée', 'en_cours' => 'En cours', 'terminee' => 'Terminée', 'annulee' => 'Annulée'][$m->statut] ?? $m->statut }}</x-parc.badge>
+                    <section class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200" aria-labelledby="maint">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+                            <div>
+                                <h2 id="maint" class="text-base font-semibold text-slate-900">Historique de maintenance</h2>
+                                <p class="text-xs text-slate-500">{{ $vehicule->maintenances_count }} intervention(s) · coût cumulé <x-parc.money :value="$coutTotal" class="font-medium text-slate-700" /></p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                @if ($vehicule->maintenances_count > 0)
+                                    <a href="{{ route('admin.maintenances.index', ['vehicule_id' => $vehicule->id]) }}" class="text-sm font-medium text-brand-700 hover:text-brand-900">Tout voir</a>
+                                @endif
+                                <x-parc.btn variant="secondary" :href="route('admin.maintenances.create', ['vehicule_id' => $vehicule->id])">
+                                    <x-parc.icon name="plus" class="h-4 w-4" /> Planifier
+                                </x-parc.btn>
+                            </div>
+                        </div>
+                        @forelse ($vehicule->maintenances as $m)
+                            <a href="{{ route('admin.maintenances.show', $m) }}" class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-3 last:border-0 hover:bg-slate-50">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-medium text-slate-900">{{ $m->type }}</p>
+                                    <p class="text-xs text-slate-500">{{ ($m->date_realisation ?? $m->date_prevue)->format('d/m/Y') }}@if ($m->cout > 0) · <x-parc.money :value="$m->cout" />@endif</p>
                                 </div>
-                            @empty
-                                <p class="mt-3 text-sm text-slate-500">Aucune maintenance enregistrée.</p>
-                            @endforelse
-                        </section>
+                                <x-parc.statut-maintenance :maintenance="$m" />
+                            </a>
+                        @empty
+                            <x-parc.empty title="Aucune maintenance" text="Planifiez la première intervention de ce véhicule (vidange, révision, pneus…)." />
+                        @endforelse
+                    </section>
 
-                        <section class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200" aria-labelledby="sign">
-                            <h2 id="sign" class="text-base font-semibold text-slate-900">Derniers signalements</h2>
-                            @forelse ($vehicule->signalements as $s)
-                                <div class="mt-3 flex items-start justify-between gap-3 text-sm">
-                                    <div class="min-w-0">
-                                        <p class="truncate font-medium text-slate-900">{{ \Illuminate\Support\Str::limit($s->description, 48) }}</p>
-                                        <p class="text-xs text-slate-500">{{ $s->date_signalement->format('d/m/Y') }}</p>
-                                    </div>
-                                    <x-parc.badge :tone="['en_attente' => 'amber', 'en_cours' => 'sky', 'resolu' => 'emerald'][$s->statut] ?? 'slate'">{{ ['en_attente' => 'En attente', 'en_cours' => 'En cours', 'resolu' => 'Résolu'][$s->statut] ?? $s->statut }}</x-parc.badge>
+                    <section class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200" aria-labelledby="sign">
+                        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+                            <h2 id="sign" class="text-base font-semibold text-slate-900">Signalements de pannes</h2>
+                            @if ($vehicule->signalements_count > 0)
+                                <a href="{{ route('admin.signalements.index', ['q' => $vehicule->immatriculation]) }}" class="text-sm font-medium text-brand-700 hover:text-brand-900">Tout voir ({{ $vehicule->signalements_count }})</a>
+                            @endif
+                        </div>
+                        @forelse ($vehicule->signalements as $s)
+                            <a href="{{ route('admin.signalements.show', $s) }}" class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-3 last:border-0 hover:bg-slate-50">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-medium text-slate-900">{{ \Illuminate\Support\Str::limit($s->description, 70) }}</p>
+                                    <p class="text-xs text-slate-500">{{ $s->date_signalement->format('d/m/Y') }} · {{ $s->conducteur->name }}</p>
                                 </div>
-                            @empty
-                                <p class="mt-3 text-sm text-slate-500">Aucun signalement.</p>
-                            @endforelse
-                        </section>
-                    </div>
+                                <x-parc.statut-signalement :signalement="$s" />
+                            </a>
+                        @empty
+                            <x-parc.empty title="Aucun signalement" text="Aucune panne n'a été déclarée sur ce véhicule." />
+                        @endforelse
+                    </section>
 
                     <div class="flex justify-end">
                         <x-parc.confirm-delete :action="route('admin.vehicules.destroy', $vehicule)" :message="'Supprimer définitivement le véhicule '.$vehicule->immatriculation.' ?'" label="Supprimer ce véhicule" />

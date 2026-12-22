@@ -1,6 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-parc.page-header title="Affectations" subtitle="Qui conduit quel véhicule, et sur quelle période.">
+            <x-parc.export-btn :href="route('admin.export.affectations')" />
             <x-parc.btn :href="route('admin.affectations.create')">
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
                 Nouvelle affectation
@@ -24,11 +25,11 @@
                         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/></svg>
                         <label for="q" class="sr-only">Rechercher une affectation</label>
                         <input id="q" type="search" name="q" value="{{ $recherche }}" placeholder="Conducteur, immatriculation, marque ou modèle"
-                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-teal-600 focus:ring-teal-600">
+                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-brand-600 focus:ring-brand-600">
                     </div>
                     <div>
                         <label for="statut" class="sr-only">Filtrer par statut</label>
-                        <select id="statut" name="statut" class="block w-full rounded-lg border-slate-300 text-sm focus:border-teal-600 focus:ring-teal-600 sm:w-48">
+                        <select id="statut" name="statut" class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-600 focus:ring-brand-600 sm:w-48">
                             <option value="">Tous les statuts</option>
                             <option value="en_cours" @selected($statut === 'en_cours')>En cours</option>
                             <option value="a_venir" @selected($statut === 'a_venir')>À venir</option>
@@ -75,7 +76,7 @@
                                             </a>
                                         </td>
                                         <td class="px-4 py-3 text-sm font-medium text-slate-900">
-                                            <a href="{{ route('admin.conducteurs.show', $a->conducteur_id) }}" class="hover:text-teal-700">{{ $a->conducteur->name }}</a>
+                                            <a href="{{ route('admin.conducteurs.show', $a->conducteur_id) }}" class="hover:text-brand-700">{{ $a->conducteur->name }}</a>
                                         </td>
                                         <td class="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-slate-600">{{ $a->date_debut->format('d/m/Y') }}</td>
                                         <td class="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-slate-600">{{ $a->date_fin?->format('d/m/Y') ?? 'Sans fin' }}</td>
@@ -86,7 +87,7 @@
                                                     <form method="POST" action="{{ route('admin.affectations.terminer', $a) }}" class="inline"
                                                           onsubmit="return confirm('Terminer cette affectation aujourd\'hui ?')">
                                                         @csrf @method('PATCH')
-                                                        <button type="submit" class="text-sm font-medium text-teal-700 hover:text-teal-900 focus:outline-none focus-visible:underline">Terminer</button>
+                                                        <button type="submit" class="text-sm font-medium text-brand-700 hover:text-brand-900 focus:outline-none focus-visible:underline">Terminer</button>
                                                     </form>
                                                 @endif
                                                 <a href="{{ route('admin.affectations.edit', $a) }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Modifier</a>

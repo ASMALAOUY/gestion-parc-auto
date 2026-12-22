@@ -1,6 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-parc.page-header title="Véhicules" subtitle="Tous les véhicules du parc, leur état et leur conducteur actuel.">
+            <x-parc.export-btn :href="route('admin.export.vehicules', request()->query())" />
             <x-parc.btn :href="route('admin.vehicules.create')">
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
                 Ajouter un véhicule
@@ -27,11 +28,20 @@
                         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/></svg>
                         <label for="q" class="sr-only">Rechercher un véhicule</label>
                         <input id="q" type="search" name="q" value="{{ $recherche }}" placeholder="Immatriculation, marque ou modèle"
-                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-teal-600 focus:ring-teal-600">
+                               class="block w-full rounded-lg border-slate-300 pl-9 text-sm focus:border-brand-600 focus:ring-brand-600">
+                    </div>
+                    <div>
+                        <label for="marque" class="sr-only">Filtrer par marque</label>
+                        <select id="marque" name="marque" class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-600 focus:ring-brand-600 sm:w-44">
+                            <option value="">Toutes les marques</option>
+                            @foreach ($marques as $m)
+                                <option value="{{ $m }}" @selected($marque === $m)>{{ $m }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div>
                         <label for="etat" class="sr-only">Filtrer par état</label>
-                        <select id="etat" name="etat" class="block w-full rounded-lg border-slate-300 text-sm focus:border-teal-600 focus:ring-teal-600 sm:w-48">
+                        <select id="etat" name="etat" class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-600 focus:ring-brand-600 sm:w-48">
                             <option value="">Tous les états</option>
                             <option value="disponible" @selected($etat === 'disponible')>Disponible</option>
                             <option value="affecte" @selected($etat === 'affecte')>Affecté</option>
@@ -41,15 +51,15 @@
                     </div>
                     <div class="flex items-center gap-3">
                         <x-parc.btn type="submit" variant="secondary">Filtrer</x-parc.btn>
-                        @if ($recherche !== '' || $etat)
+                        @if ($recherche !== '' || $etat || $marque)
                             <a href="{{ route('admin.vehicules.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-800">Réinitialiser</a>
                         @endif
                     </div>
                 </form>
 
                 @if ($vehicules->isEmpty())
-                    @if ($recherche !== '' || $etat)
-                        <x-parc.empty title="Aucun véhicule trouvé" text="Aucun véhicule ne correspond à votre recherche. Essayez un autre mot-clé ou retirez le filtre d'état." />
+                    @if ($recherche !== '' || $etat || $marque)
+                        <x-parc.empty title="Aucun véhicule trouvé" text="Aucun véhicule ne correspond à votre recherche. Essayez un autre mot-clé ou retirez un filtre." />
                     @else
                         <x-parc.empty title="Le parc est vide" text="Ajoutez votre premier véhicule pour pouvoir l'affecter à un conducteur.">
                             <x-parc.btn :href="route('admin.vehicules.create')">Ajouter un véhicule</x-parc.btn>
@@ -73,7 +83,7 @@
                                     @php($enCours = $vehicule->affectations->first())
                                     <tr class="hover:bg-slate-50/70">
                                         <td class="whitespace-nowrap px-4 py-3">
-                                            <a href="{{ route('admin.vehicules.show', $vehicule) }}" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded-md">
+                                            <a href="{{ route('admin.vehicules.show', $vehicule) }}" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-md">
                                                 <x-parc.plate :value="$vehicule->immatriculation" />
                                             </a>
                                         </td>
@@ -83,7 +93,7 @@
                                         <td class="px-4 py-3 text-sm text-slate-600">{{ $enCours?->conducteur?->name ?? '—' }}</td>
                                         <td class="whitespace-nowrap px-4 py-3 text-right">
                                             <div class="flex items-center justify-end gap-4">
-                                                <a href="{{ route('admin.vehicules.show', $vehicule) }}" class="text-sm font-medium text-teal-700 hover:text-teal-900">Voir</a>
+                                                <a href="{{ route('admin.vehicules.show', $vehicule) }}" class="text-sm font-medium text-brand-700 hover:text-brand-900">Voir</a>
                                                 <a href="{{ route('admin.vehicules.edit', $vehicule) }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Modifier</a>
                                                 <x-parc.confirm-delete :action="route('admin.vehicules.destroy', $vehicule)" :message="'Supprimer définitivement le véhicule '.$vehicule->immatriculation.' ?'" />
                                             </div>
