@@ -15,6 +15,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+            @if (Auth::user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.vehicules.index')" :active="request()->routeIs('admin.vehicules.*')">Véhicules</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.conducteurs.index')" :active="request()->routeIs('admin.conducteurs.*')">Conducteurs</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.affectations.index')" :active="request()->routeIs('admin.affectations.*')">Affectations</x-responsive-nav-link>
+            @endif
                 </div>
             </div>
 
@@ -70,7 +76,13 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-        </div>
+       
+            @if (Auth::user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.vehicules.index')" :active="request()->routeIs('admin.vehicules.*')">Véhicules</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.conducteurs.index')" :active="request()->routeIs('admin.conducteurs.*')">Conducteurs</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.affectations.index')" :active="request()->routeIs('admin.affectations.*')">Affectations</x-responsive-nav-link>
+            @endif
+       </div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
