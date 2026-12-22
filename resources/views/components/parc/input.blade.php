@@ -15,7 +15,7 @@
            @required($required)
            @if ($erreur) aria-invalid="true" @endif
            aria-describedby="{{ $name }}-aide"
-           {{ $attributes->merge(['class' => 'mt-1 block w-full rounded-lg text-sm shadow-sm focus:ring-teal-600 '.($erreur ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-teal-600')]) }}>
+           {{ $attributes->merge(['class' => 'mt-1 block w-full rounded-lg text-sm shadow-sm focus:ring-brand-600 '.($erreur ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-brand-600')]) }}>
 
     <div id="{{ $name }}-aide">
         @if ($hint && ! $erreur)

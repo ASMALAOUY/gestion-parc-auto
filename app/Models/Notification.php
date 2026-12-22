@@ -2,25 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'user_id',
     'message',
+    'lien',
+    'cle',
     'date_creation',
-    'est_lue'
+    'est_lue',
 ])]
 class Notification extends Model
 {
     use HasFactory;
 
-    // Nom de la table
     protected $table = 'notifications';
 
-    // Conversion automatique des attributs
     protected function casts(): array
     {
         return [
@@ -29,9 +30,13 @@ class Notification extends Model
         ];
     }
 
-    // Relation avec l'utilisateur
     public function utilisateur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function scopeNonLues(Builder $query): Builder
+    {
+        return $query->where('est_lue', false);
     }
 }
